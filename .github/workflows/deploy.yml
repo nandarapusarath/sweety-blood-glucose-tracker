@@ -36,6 +36,8 @@ jobs:
       - name: Build frontend
         run: npm run build
         working-directory: client
+        env:
+          VITE_API_URL: https://cuddly-adventure-p7gp7wjrv47rh7gj5-5000.app.github.dev
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
