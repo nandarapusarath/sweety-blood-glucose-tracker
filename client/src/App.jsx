@@ -17,7 +17,7 @@ import './App.css'
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/sweety-blood-glucose-tracker">
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
