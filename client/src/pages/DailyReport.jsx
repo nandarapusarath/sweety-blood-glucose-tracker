@@ -96,52 +96,58 @@ function DailyReport() {
           <p className="register-link">{message}</p>
         )}
 
-        {report && (
-          <div className="dashboard-actions">
-            <h2>Report Summary</h2>
+        <div className="report-layout">
+          {report && (
+            <section className="dashboard-actions report-summary">
+              <h2>Report Summary</h2>
 
-            <p>Total Readings: {report.total_readings}</p>
+              <p>Total Readings: {report.total_readings}</p>
 
-            {Number(report.total_readings) > 0 ? (
-              <>
-                <p>
-                  Highest Reading: {report.maximum_value} mg/dL
-                </p>
+              {Number(report.total_readings) > 0 ? (
+                <>
+                  <p>
+                    Highest Reading: {report.maximum_value} mg/dL
+                  </p>
 
-                <p>
-                  Lowest Reading: {report.minimum_value} mg/dL
-                </p>
+                  <p>
+                    Lowest Reading: {report.minimum_value} mg/dL
+                  </p>
 
-                <p>
-                  Average Reading: {Number(report.average_value).toFixed(2)} mg/dL
-                </p>
-              </>
-            ) : (
-              <p>No readings recorded on this date.</p>
-            )}
+                  <p>
+                    Average Reading: {Number(report.average_value).toFixed(2)} mg/dL
+                  </p>
+                </>
+              ) : (
+                <p>No readings recorded on this date.</p>
+              )}
 
-            <h2>Glucose Readings</h2>
+              <h2>Glucose Readings</h2>
 
-            {readings.length === 0 ? (
-              <p>No individual readings available.</p>
-            ) : (
-              readings.map((reading) => (
-                <div className="dashboard-card" key={reading.id}>
-                  <h3>{reading.value} mg/dL</h3>
-                  <p>{reading.time_slot}</p>
-                  <p>{formatReadingDate(reading.reading_date)}</p>
+              {readings.length === 0 ? (
+                <p>No individual readings available.</p>
+              ) : (
+                <div className="reading-list">
+                  {readings.map((reading) => (
+                    <div className="dashboard-card" key={reading.id}>
+                      <h3>{reading.value} mg/dL</h3>
+                      <p>{reading.time_slot}</p>
+                      <p>{formatReadingDate(reading.reading_date)}</p>
+                    </div>
+                  ))}
                 </div>
-              ))
-            )}
-          </div>
-        )}
+              )}
+            </section>
+          )}
 
-        <button
-          type="button"
-          onClick={() => navigate('/dashboard')}
-        >
-          Back to Dashboard
-        </button>
+          <div className="page-actions">
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+            >
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )

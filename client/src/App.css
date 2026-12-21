@@ -89,6 +89,10 @@ body {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
+.dashboard > .dashboard-actions + .dashboard-actions {
+  margin-top: 24px;
+}
+
 .dashboard-actions h2 {
   margin-bottom: 20px;
   color: #333;
@@ -109,6 +113,36 @@ body {
 
 .dashboard-actions button:hover {
   background-color: #d94370;
+}
+
+.quick-actions,
+.reading-list,
+.form-actions,
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-actions button,
+.form-actions button,
+.page-actions button {
+  margin: 0;
+}
+
+.reading-list {
+  gap: 16px;
+}
+
+.reading-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.reading-actions button {
+  margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -175,7 +209,8 @@ body {
   font-weight: bold;
 }
 
-.login-card input {
+.login-card input,
+.login-card select {
   padding: 13px;
   margin-bottom: 20px;
   border: 1px solid #ddd;
@@ -183,7 +218,8 @@ body {
   font-size: 15px;
 }
 
-.login-card input:focus {
+.login-card input:focus,
+.login-card select:focus {
   outline: none;
   border-color: #e75480;
 }
@@ -202,8 +238,33 @@ body {
   background-color: #d94370;
 }
 
-.login-card .back-to-dashboard {
-  margin-top: 16px;
+.login-card .form-actions {
+  gap: 16px;
+}
+
+.report-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.report-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-summary h2 {
+  margin: 0;
+}
+
+.report-summary h2:not(:first-child) {
+  margin-top: 12px;
+}
+
+.report-summary .reading-list {
+  gap: 12px;
 }
 
 /* REGISTER LINK */

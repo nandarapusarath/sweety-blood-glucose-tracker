@@ -193,30 +193,32 @@ function Dashboard() {
       <section className="dashboard-actions">
         <h2>Quick Actions</h2>
 
-        <button
-          type="button"
-          onClick={() => navigate('/add-reading')}
-        >
-          + Add Glucose Reading
-        </button>
+        <div className="quick-actions">
+          <button
+            type="button"
+            onClick={() => navigate('/add-reading')}
+          >
+            + Add Glucose Reading
+          </button>
 
-        <button
-          type="button"
-          onClick={() => navigate('/daily-report')}
-        >
-          View Daily Report
-        </button>
+          <button
+            type="button"
+            onClick={() => navigate('/daily-report')}
+          >
+            View Daily Report
+          </button>
 
-        <button
-          type="button"
-          onClick={() => navigate('/monthly-report')}
-        >
-          View Monthly Report
-        </button>
+          <button
+            type="button"
+            onClick={() => navigate('/monthly-report')}
+          >
+            View Monthly Report
+          </button>
 
-        <button type="button" onClick={handleLogout}>
-          Logout
-        </button>
+          <button type="button" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
       </section>
 
       {editingReading && (
@@ -254,16 +256,18 @@ function Dashboard() {
               required
             />
 
-            <button type="submit">
-              Save Changes
-            </button>
+            <div className="form-actions">
+              <button type="submit">
+                Save Changes
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setEditingReading(null)}
-            >
-              Cancel
-            </button>
+              <button
+                type="button"
+                onClick={() => setEditingReading(null)}
+              >
+                Cancel
+              </button>
+            </div>
           </form>
         </section>
       )}
@@ -276,29 +280,33 @@ function Dashboard() {
         ) : readings.length === 0 ? (
           <p>No glucose readings recorded yet.</p>
         ) : (
-          readings.slice(0, 5).map((reading) => (
-            <div className="dashboard-card" key={reading.id}>
-              <h3>{reading.value} mg/dL</h3>
-              <p>{reading.time_slot}</p>
-              <p>
-                {formatReadingDate(reading.reading_date)}
-              </p>
+          <div className="reading-list">
+            {readings.slice(0, 5).map((reading) => (
+              <div className="dashboard-card" key={reading.id}>
+                <h3>{reading.value} mg/dL</h3>
+                <p>{reading.time_slot}</p>
+                <p>
+                  {formatReadingDate(reading.reading_date)}
+                </p>
 
-              <button
-                type="button"
-                onClick={() => handleEdit(reading)}
-              >
-                Edit
-              </button>
+                <div className="reading-actions">
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(reading)}
+                  >
+                    Edit
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => handleDelete(reading.id)}
-              >
-                Delete
-              </button>
-            </div>
-          ))
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(reading.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
       </section>
     </div>

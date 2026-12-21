@@ -101,22 +101,23 @@ function AddReading() {
             <option value="After dinner">After dinner</option>
           </select>
 
-          <button type="submit" disabled={loading}>
-            {loading ? 'Saving Reading...' : 'Save Reading'}
-          </button>
+          <div className="form-actions">
+            <button type="submit" disabled={loading}>
+              {loading ? 'Saving Reading...' : 'Save Reading'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+            >
+              Back to Dashboard
+            </button>
+          </div>
         </form>
 
         {message && (
           <p className="register-link">{message}</p>
         )}
-
-        <button
-          type="button"
-          className="back-to-dashboard"
-          onClick={() => navigate('/dashboard')}
-        >
-          Back to Dashboard
-        </button>
       </div>
     </div>
   )
