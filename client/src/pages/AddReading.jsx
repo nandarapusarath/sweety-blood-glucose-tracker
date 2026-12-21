@@ -112,6 +112,7 @@ function AddReading() {
 
         <button
           type="button"
+          className="back-to-dashboard"
           onClick={() => navigate('/dashboard')}
         >
           Back to Dashboard

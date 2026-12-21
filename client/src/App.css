@@ -202,6 +202,10 @@ body {
   background-color: #d94370;
 }
 
+.login-card .back-to-dashboard {
+  margin-top: 16px;
+}
+
 /* REGISTER LINK */
 
 .register-link {
