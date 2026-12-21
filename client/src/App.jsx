@@ -60,7 +60,7 @@ function App() {
             }
           />
         </Routes>
-      </BrowserRouter>
+     <BrowserRouter basename="/sweety-blood-glucose-tracker">
     </AuthProvider>
   )
 }
